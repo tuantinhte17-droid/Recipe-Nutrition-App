@@ -1,8 +1,3 @@
--- =====================================================
--- Recipe Nutrition App - MySQL 8.x
--- Chạy file này trong MySQL Workbench hoặc: mysql -u root -p < recipe_nutrition.sql
--- =====================================================
-
 DROP DATABASE IF EXISTS recipe_nutrition;
 CREATE DATABASE recipe_nutrition
     CHARACTER SET utf8mb4
@@ -33,9 +28,12 @@ CREATE TABLE recipes (
     protein_g   DECIMAL(6,1) NOT NULL DEFAULT 0,
     carbs_g     DECIMAL(6,1) NOT NULL DEFAULT 0,
     fat_g       DECIMAL(6,1) NOT NULL DEFAULT 0,
-    user_id     BIGINT NULL,
+    user_id     BIGINT NULL,                      -- NULL = món hệ thống (dữ liệu mẫu)
     created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_recipes_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL,
+    CONSTRAINT chk_recipes_times     CHECK (prep_time >= 0 AND cook_time >= 0),
+    CONSTRAINT chk_recipes_servings  CHECK (servings >= 1),
+    CONSTRAINT chk_recipes_nutrition CHECK (calories >= 0 AND protein_g >= 0 AND carbs_g >= 0 AND fat_g >= 0),
     INDEX idx_recipes_title (title)
 ) ENGINE=InnoDB;
 
@@ -48,6 +46,7 @@ CREATE TABLE ingredients (
     unit      VARCHAR(30),
     CONSTRAINT fk_ingredients_recipe
         FOREIGN KEY (recipe_id) REFERENCES recipes(id) ON DELETE CASCADE,
+    CONSTRAINT chk_ingredients_quantity CHECK (quantity IS NULL OR quantity >= 0),
     INDEX idx_ingredients_recipe (recipe_id)
 ) ENGINE=InnoDB;
 
@@ -59,7 +58,8 @@ CREATE TABLE instructions (
     description TEXT NOT NULL,
     CONSTRAINT fk_instructions_recipe
         FOREIGN KEY (recipe_id) REFERENCES recipes(id) ON DELETE CASCADE,
-    CONSTRAINT uq_instructions_step UNIQUE (recipe_id, step_number)
+    CONSTRAINT uq_instructions_step UNIQUE (recipe_id, step_number),
+    CONSTRAINT chk_instructions_step CHECK (step_number >= 1)
 ) ENGINE=InnoDB;
 
 -- ---------------------- FAVORITES ------------------
