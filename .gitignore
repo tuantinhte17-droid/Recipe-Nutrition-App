@@ -18,78 +18,60 @@ Thumbs.db
 .env.*
 !.env.example
 *.env
-**/application-local.properties
-**/application-dev.properties
 **/google-services.json
+**/GoogleService-Info.plist
 
 # ==========================================
-# IDE & Editor (IntelliJ, Android Studio, VS Code)
+# IDE & Editor
 # ==========================================
 .idea/
 *.iml
-*.iws
-*.ipr
-out/
 .vscode/
-.classpath
-.project
-.settings/
+.history/
 
 # ==========================================
-# Backend (Java / Maven)
+# Node.js — backend (NestJS) & frontend (Expo)
+# (mỗi thư mục còn có .gitignore riêng; các dòng dưới đây là lưới an toàn chung)
 # ==========================================
-target/
-**/target/
-javac_args.txt
-**/javac_args.txt
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# ==========================================
-# Frontend (Android / Gradle)
-# ==========================================
-.gradle/
-**/.gradle/
-build/
-**/build/
-captures/
-**/captures/
-.externalNativeBuild/
-**/.externalNativeBuild/
-.cxx/
-**/.cxx/
+# Expo: cache + thư mục native tự sinh khi build (Continuous Native Generation — không sửa tay)
+.expo/
+web-build/
+.metro-health-check*
+frontend/ios/
+frontend/android/
 
-# File cấu hình SDK cá nhân
-local.properties
-**/local.properties
-
-# Android Build Outputs & Chứng chỉ release
+# File build app & chứng chỉ ký app (EAS Build)
 *.apk
-*.ap_
 *.aab
-*.dex
-*.class
+*.ipa
 *.keystore
 *.jks
-
-# Package files
-*.jar
-*.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
-
-# Ngoại lệ bắt buộc giữ lại Wrapper JARs để chạy được ./gradlew và ./mvnw
-!gradle-wrapper.jar
-!**/gradle-wrapper.jar
-!**/gradle/wrapper/gradle-wrapper.jar
-!maven-wrapper.jar
-!**/maven-wrapper.jar
-!**/.mvn/wrapper/maven-wrapper.jar
+*.p8
+*.p12
+*.mobileprovision
 
 # ==========================================
-# Bổ sung thêm (Android Profiler & Kotlin Cache)
+# Công cụ AI (Claude Code, Codex...)
 # ==========================================
-*.hprof
-.kotlin/
-.history/
+# File hướng dẫn, cài đặt, skill của trợ lý AI — chỉ dùng trên máy, không đưa lên repo.
+# (Bộ skill NestJS cài lại bằng: cd backend && npx @nestjs/skills add --agent all)
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.agents/
+.codex/
+.gemini/
+.cursor/
+.cursorrules
+.windsurf/
+.aider*
+.github/copilot-instructions.md
