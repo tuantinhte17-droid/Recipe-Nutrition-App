@@ -59,6 +59,16 @@ frontend/android/
 *.mobileprovision
 
 # ==========================================
+# File nháp / thừa của dự án — giữ trên máy, không đưa lên repo
+# ==========================================
+# Bản nháp thiết kế (màu, chữ) — đã chép sang frontend/src/theme/index.ts
+docs/design/
+# Giấy phép MIT có sẵn từ template Expo (bản quyền của Expo, không phải của dự án)
+frontend/LICENSE
+# Ảnh splash của template Expo — app.json không dùng (splash dùng icon.png)
+frontend/assets/splash-icon.png
+
+# ==========================================
 # Công cụ AI (Claude Code, Codex...)
 # ==========================================
 # File hướng dẫn, cài đặt, skill của trợ lý AI — chỉ dùng trên máy, không đưa lên repo.
